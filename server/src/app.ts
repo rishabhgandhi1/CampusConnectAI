@@ -1,13 +1,10 @@
 import express from "express";
+import authRoutes from "./routes/authRoutes";
 
 const app = express();
 
-// Middleware
 app.use(express.json());
 
-// Test Route
-app.get("/", (req, res) => {
-  res.send("🚀 Welcome to CampusConnectAI Backend!");
-});
+app.use("/api/auth", authRoutes);
 
 export default app;
